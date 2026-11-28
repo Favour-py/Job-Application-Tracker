@@ -18,13 +18,23 @@ const ForgotPassword = () => {
         setSending(true);
 
         try {
-            const response = await fetch(`${API_URL}/api/password-reset/`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email: cleanEmail })
-            });
+            let response;
+            let data = {};
 
-            const data = await response.json().catch(() => ({}));
+            for (let attempt = 1; attempt <= 3; attempt += 1) {
+                try {
+                    response = await fetch(`${API_URL}/api/password-reset/`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ email: cleanEmail })
+                    });
+                    data = await response.json().catch(() => ({}));
+                    break;
+                } catch (error) {
+                    if (attempt === 3) throw error;
+                    await new Promise(resolve => setTimeout(resolve, 1500));
+                }
+            }
 
             if (!response.ok) {
                 const serverMessage = data?.email
@@ -37,7 +47,7 @@ const ForgotPassword = () => {
             toast.success(data.message || "If that email exists, a reset link has been sent.");
             setEmail("");
         } catch (error) {
-            if (error.message === "Failed to fetch") {
+            if (error instanceof TypeError || error.message === "Failed to fetch") {
                 toast.error("Could not reach the server. Please check your connection and try again.");
             } else {
                 toast.error(error.message || "Unable to send the reset link. Please try again.");

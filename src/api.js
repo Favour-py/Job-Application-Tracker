@@ -1,3 +1,5 @@
+import { API_URL } from "./config";
+
 export const fetchWithAuth = async (url, options, accessToken, setAccessToken) => {
     const isFormData = options.body instanceof FormData;
     const headers = {
@@ -15,7 +17,7 @@ export const fetchWithAuth = async (url, options, accessToken, setAccessToken) =
     if (response.status === 401) {
         console.log("Access token expired or invalid. Please log in again.");
 
-        const refreshResponse = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:8000"}/api/refresh/`, {
+        const refreshResponse = await fetch(`${API_URL}/api/refresh/`, {
             method: "POST",
             credentials: "include"
         });
