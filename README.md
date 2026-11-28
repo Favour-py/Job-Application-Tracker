@@ -79,8 +79,8 @@ Before setting up the project, install:
 ### 1. Download the project
 
 ```bash
-git clone <repository-url>
-cd "Job Application Tracker Project Fullstack"
+git clone https://github.com/Favour-py/Job-Application-Tracker.git
+cd "Job-Application-Tracker"
 ```
 
 ### 2. Set up PostgreSQL
@@ -196,5 +196,41 @@ python manage.py createsuperuser
 ## API Documentation
 
 When the backend is running locally, interactive Swagger documentation is available at:
+
+```text
+http://localhost:8000/swagger/
+```
+
+The API base URL is:
+
+```text
+http://localhost:8000/api/
+```
+
+Main endpoint groups include:
+
+- `/api/register/` — create an account
+- `/api/login/` — log in and receive an access token
+- `/api/refresh/` — refresh an expired access token
+- `/api/logout/` — end the current session
+- `/api/password-reset/` — request a password reset email
+- `/api/password-reset-confirm/` — confirm a password reset
+- `/api/applications/` — create or list job applications
+- `/api/applications/<id>/` — view, update, or delete one application
+- `/api/profiles/` — create or update a user profile
+- `/api/extract-job/` — extract details from a public job URL
+
+## Running in Two Terminals
+
+Keep two terminals open while developing:
+
+1. In the backend terminal, activate `Backend/env` and run `python manage.py runserver` from the `Backend` folder.
+2. In the frontend terminal, stay in the project root and run `npm run dev`.
+
+After both servers start, open `http://localhost:5173`. If the backend or PostgreSQL database stops, the frontend cannot load or save account data.
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 

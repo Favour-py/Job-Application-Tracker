@@ -20,23 +20,43 @@ logger = logging.getLogger(__name__)
 
 ALLOWED_SCHEMES = {'http', 'https'}
 BLOCKED_HOSTS = {'localhost', '127.0.0.1', '0.0.0.0'}
+MAX_JOB_PAGE_BYTES = 2 * 1024 * 1024
 
 
 def _is_safe_url(url):
-    """Block SSRF: reject private/loopback IPs and non-http(s) schemes."""
+    """Block SSRF: reject unsafe schemes and every resolved private address."""
     try:
         parsed = urlparse(url)
         if parsed.scheme not in ALLOWED_SCHEMES:
             return False
+
         hostname = parsed.hostname
         if not hostname:
             return False
         if hostname.lower() in BLOCKED_HOSTS:
             return False
-        # Resolve to IP and check for private/loopback ranges
-        ip = ipaddress.ip_address(socket.gethostbyname(hostname))
-        if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved:
+
+        try:
+            ipaddress.ip_address(hostname)
+            addresses = [hostname]
+        except ValueError:
+            address_info = socket.getaddrinfo(hostname, None, socket.AF_UNSPEC)
+            addresses = list({item[4][0] for item in address_info})
+
+        if not addresses:
             return False
+
+        for address in addresses:
+            ip = ipaddress.ip_address(address)
+            if (
+                ip.is_private
+                or ip.is_loopback
+                or ip.is_link_local
+                or ip.is_reserved
+                or ip.is_multicast
+                or ip.is_unspecified
+            ):
+                return False
         return True
     except Exception:
         return False
@@ -131,17 +151,46 @@ class ExtractJobView(APIView):
         }
 
         try:
-            response = requests.get(url, timeout=10, headers=headers, allow_redirects=False)
+            response = requests.get(
+                url,
+                timeout=10,
+                headers=headers,
+                allow_redirects=False,
+                stream=True,
+            )
             if response.is_redirect:
+                response.close()
                 return Response({'error': 'Redirects are not allowed for job URLs.'}, status=status.HTTP_400_BAD_REQUEST)
+
             response.raise_for_status()
-        except Exception:
+            content_length = response.headers.get('Content-Length')
+            if content_length:
+                try:
+                    if int(content_length) > MAX_JOB_PAGE_BYTES:
+                        response.close()
+                        return Response({'error': 'The job page is too large to process.'}, status=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE)
+                except ValueError:
+                    pass
+
+            chunks = []
+            downloaded_bytes = 0
+            for chunk in response.iter_content(chunk_size=8192):
+                if not chunk:
+                    continue
+                downloaded_bytes += len(chunk)
+                if downloaded_bytes > MAX_JOB_PAGE_BYTES:
+                    response.close()
+                    return Response({'error': 'The job page is too large to process.'}, status=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE)
+                chunks.append(chunk)
+
+            page_text = b''.join(chunks).decode(response.encoding or 'utf-8', errors='replace')
+        except requests.RequestException:
             return Response({'error': 'Failed to fetch the job page. The site may block automated access.'}, status=status.HTTP_400_BAD_REQUEST)
 
-        if len(response.text) < 200:
+        if len(page_text) < 200:
             return Response({'error': 'Page returned no content. This site may block automated access.'}, status=status.HTTP_400_BAD_REQUEST)
 
-        soup = BeautifulSoup(response.text, 'html.parser')
+        soup = BeautifulSoup(page_text, 'html.parser')
 
         structured = _extract_structured(soup)
         if structured.get('title') and structured.get('company'):

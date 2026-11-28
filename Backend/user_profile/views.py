@@ -1,5 +1,6 @@
 import os
 import logging
+from urllib.parse import urlparse
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.auth.tokens import default_token_generator
@@ -150,6 +151,18 @@ class LoginView(APIView):
 class RefreshTokenView(APIView):
 
     def post(self, request):
+        origin = request.META.get('HTTP_ORIGIN')
+        if origin:
+            origin_url = urlparse(origin)
+            is_production = not settings.DEBUG
+            frontend_url = urlparse(os.getenv('FRONTEND_URL', 'http://localhost:5173'))
+
+            if is_production and (origin_url.scheme != 'https' or origin_url.netloc != frontend_url.netloc):
+                return Response(
+                    {"error": "Invalid origin."},
+                    status=status.HTTP_403_FORBIDDEN
+                )
+
         refresh = request.COOKIES.get("refresh_token")
 
         if not refresh:
@@ -189,6 +202,18 @@ class RefreshTokenView(APIView):
 
 class LogoutView(APIView):
     def post(self, request):
+        origin = request.META.get('HTTP_ORIGIN')
+        if origin:
+            origin_url = urlparse(origin)
+            is_production = not settings.DEBUG
+            frontend_url = urlparse(os.getenv('FRONTEND_URL', 'http://localhost:5173'))
+
+            if is_production and (origin_url.scheme != 'https' or origin_url.netloc != frontend_url.netloc):
+                return Response(
+                    {"error": "Invalid origin."},
+                    status=status.HTTP_403_FORBIDDEN
+                )
+
         refresh = request.COOKIES.get("refresh_token")
         if refresh:
             try:
