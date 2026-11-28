@@ -1,5 +1,6 @@
 import os
 import logging
+import requests
 from urllib.parse import urlparse
 from django.conf import settings
 from django.contrib.auth import get_user_model
@@ -61,13 +62,41 @@ class PasswordResetRequestView(APIView):
             reset_link = f"{os.getenv('FRONTEND_URL', 'http://localhost:5173')}/reset-password?uid={uid_for_url}&token={token}"
 
             try:
-                send_mail(
-                    subject='Reset your password',
-                    message=f'Use this link to reset your password: {reset_link}',
-                    from_email=settings.DEFAULT_FROM_EMAIL,
-                    recipient_list=[email],
-                    fail_silently=False,
-                )
+                resend_api_key = os.getenv('RESEND_API_KEY')
+                resend_from_email = os.getenv('RESEND_FROM_EMAIL', 'onboarding@resend.dev')
+
+                if resend_api_key:
+                    resend_response = requests.post(
+                        'https://api.resend.com/emails',
+                        headers={
+                            'Authorization': f'Bearer {resend_api_key}',
+                            'Content-Type': 'application/json',
+                        },
+                        json={
+                            'from': resend_from_email,
+                            'to': [email],
+                            'subject': 'Reset your password',
+                            'text': f'Use this link to reset your password: {reset_link}',
+                        },
+                        timeout=10,
+                    )
+                    if not resend_response.ok:
+                        logger.error(
+                            'Password reset email provider failed: HTTP %s',
+                            resend_response.status_code,
+                        )
+                        raise RuntimeError('Email provider rejected the request.')
+                elif settings.DEBUG:
+                    send_mail(
+                        subject='Reset your password',
+                        message=f'Use this link to reset your password: {reset_link}',
+                        from_email=settings.DEFAULT_FROM_EMAIL,
+                        recipient_list=[email],
+                        fail_silently=False,
+                    )
+                else:
+                    logger.error('Password reset email rejected: RESEND_API_KEY is missing.')
+                    raise RuntimeError('Email provider is not configured.')
             except Exception as exc:
                 logger.error("Password reset email failed: %s", exc)
                 return Response({

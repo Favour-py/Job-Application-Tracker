@@ -22,7 +22,7 @@ import { API_URL } from "./config";
 // Ping backend every 14 minutes to prevent Render cold starts
 function useKeepAlive() {
   useEffect(() => {
-    const ping = () => fetch(`${API_URL}/api/login/`, { method: 'HEAD' }).catch(() => {});
+    const ping = () => fetch(`${API_URL}/swagger/`, { method: 'HEAD' }).catch(() => {});
     ping();
     const id = setInterval(ping, 14 * 60 * 1000);
     return () => clearInterval(id);
