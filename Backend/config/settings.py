@@ -24,7 +24,10 @@ SECRET_KEY = os.getenv('DJANGO_SECRET_KEY')
 if not SECRET_KEY:
     raise ImproperlyConfigured('DJANGO_SECRET_KEY environment variable is required.')
 
-ALLOWED_HOSTS = [host.strip() for host in os.getenv('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',') if host.strip()]
+ALLOWED_HOSTS = [host.strip() for host in os.getenv(
+    'ALLOWED_HOSTS',
+    'localhost,127.0.0.1,job-application-tracker-backend-bsz8.onrender.com'
+).split(',') if host.strip()]
 
 INSTALLED_APPS = [
     'django.contrib.admin',
