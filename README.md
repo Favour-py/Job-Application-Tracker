@@ -1,4 +1,4 @@
-# Job Application Tracker
+<img width="1367" height="836" alt="screencapture-job-application-tracker-kappa-red-vercel-app-EditProfile-2026-11-28-14_26_09" src="https://github.com/user-attachments/assets/792c7ed7-7b4e-43fa-ab82-5cd81ab0b4f1" /># Job Application Tracker
 
 A full-stack web application that helps users organize job applications, track each application’s progress, and understand their job-search activity through a clear dashboard.
 
@@ -6,7 +6,20 @@ The application includes secure account registration and login, a personal profi
 
 ## Features
 
-- Create a personal account and sign in securely
+- Create a personal account and sign in securely!
+- <img width="1350" height="538" alt="Job Application Tracker page 4" src="https://github.com/user-attachments/assets/7014a4a7-8304-45df-b352-e836ef29f27b" />
+<img width="1346" height="574" alt="Job Application Tracker page 3" src="https://github.com/user-attachments/assets/9c94f98f-3f13-4d26-8db2-5f76a9be32c7" />
+<img width="1354" height="591" alt="Job Application Tracker page 2" src="https://github.com/user-attachments/assets/fc3da608-607b-4e8c-850d-fae8ebe944bf" />
+<img width="1345" height="593" alt="Job Application Tracker Homepage" src="https://github.com/user-attachments/assets/d13c0314-020d-433f-b2d9-43eba5fdad1a" />
+<img width="1367" height="761" alt="screencapture-job-application-tracker-kappa-red-vercel-app-ViewApplication-2026-11-28-14_25_31" src="https://github.com/user-attachments/assets/d3c79026-1d6d-4b17-996a-49bf6299e70b" />
+<img width="1367" height="593" alt="screencapture-job-application-tracker-kappa-red-vercel-app-Signup-2026-11-28-14_28_10" src="https://github.com/user-attachments/assets/4696f114-ba48-4e9b-ab39-d27a8f5a018e" />
+<img width="1367" height="593" alt="screencapture-job-application-tracker-kappa-red-vercel-app-Login-2026-11-28-14_27_54" src="https://github.com/user-attachments/assets/79892d40-075c-4d87-b2a1-439834229b96" />
+<img width="1367" height="593" alt="screencapture-job-application-tracker-kappa-red-vercel-app-forgot-password-2026-11-28-14_28_37" src="https://github.com/user-attachments/assets/4bfdf143-fbf2-4f82-a087-b299d25a1a89" />
+[Uploading screencapture-job-application-tracker-kappa-red-vercel-app-EditProfile-2026-11-28-14_26_09.png…]()
+<img width="1367" height="1152" alt="screencapture-job-application-tracker-kappa-red-vercel-app-AddApplication-2026-11-28-14_23_49" src="https://github.com/user-attachments/assets/915c4896-a279-43a9-96a0-6f246dd449f3" />
+<img width="1367" height="1781" alt="screencapture-job-application-tracker-kappa-red-vercel-app-2026-11-28-14_26_56" src="https://github.com/user-attachments/assets/0c7a8652-4d60-41d5-9137-a27aa2ca9674" />
+<img width="1367" height="1781" alt="screencapture-job-application-tracker-kappa-red-vercel-app-2026-11-28-14_26_34" src="https://github.com/user-attachments/assets/f5051742-f5fb-4b14-bcc9-9d5ee2063478" />
+
 - Reset a forgotten password through a secure email link
 - Add, view, edit, and delete job applications
 - Track application statuses: **Applied, Interview, Pending, Declined, or Offer**
