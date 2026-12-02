@@ -13,6 +13,7 @@
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(79, 134, 247, 0.4); } 50% { box-shadow: 0 0 0 8px rgba(79, 134, 247, 0); } }
 @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+@keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* ── CSS Variables ── */
 .theme-dark {
@@ -1604,30 +1605,51 @@ button:disabled {
     resize: vertical;
 }
 
-@media (max-width: 760px) {
-    .ViewApplication {
-        width: min(100%, calc(100% - 18px));
-        padding: 20px 16px;
-        margin: 18px auto;
-    }
+.ai-extraction-marquee {
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 18px;
+    padding: 11px 0;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: linear-gradient(90deg, rgba(37, 99, 235, 0.08), rgba(241, 90, 179, 0.07));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
 
-    .ViewApplication .meta {
-        grid-template-columns: 1fr;
-    }
+.ai-extraction-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marqueeScroll 24s linear infinite;
+}
 
-    .ViewApplication .app-row {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-    }
+.ai-extraction-marquee-track span {
+    flex-shrink: 0;
+    padding-right: 70px;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 650;
+    line-height: 1.5;
+    white-space: nowrap;
+}
 
-    .ViewApplication .title {
-        font-size: 1.2rem;
-    }
+.ai-extraction-marquee:hover .ai-extraction-marquee-track {
+    animation-play-state: paused;
+}
 
-    .ViewApplication .detail-link {
-        display: inline-block;
+@media (prefers-reduced-motion: reduce) {
+    .ai-extraction-marquee-track {
         width: 100%;
+        animation: none;
+        justify-content: center;
+        padding: 0 14px;
+    }
+
+    .ai-extraction-marquee-track span {
+        white-space: normal;
+        text-align: center;
+    }
+
+    .ai-extraction-marquee-track span[aria-hidden="true"] {
+        display: none;
     }
 }

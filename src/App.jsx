@@ -15,8 +15,6 @@ import ProtectedRoute from "./ProtectedRoute";
 import { useContext } from "react";
 import { AuthContext } from "./context/AuthContext";
 import { fetchWithAuth } from "./api";
-import ForgotPassword from './ForgotPassword';
-import ResetPassword from './ResetPassword';
 import { API_URL } from "./config";
 
 // Ping backend every 14 minutes to prevent Render cold starts
@@ -32,7 +30,7 @@ function useKeepAlive() {
 function AppShell() {
   useKeepAlive();
   const location = useLocation();
-  const hideNav = ["/login", "/signup", "/forgot-password", "/reset-password"].includes(location.pathname.toLowerCase());
+  const hideNav = ["/login", "/signup"].includes(location.pathname.toLowerCase());
   const [applications, setApplications] = useState([]);
   const { accessToken, setAccessToken } = useContext(AuthContext);
   const userProfileUrl = `${API_URL}/api/profiles/`;
@@ -69,8 +67,6 @@ function AppShell() {
       <Routes>
         <Route path="/Signup" element={<Signup />} />
         <Route path="/Login" element={<Login />} />
-        <Route path="/forgot-password" element={<ForgotPassword />} />
-        <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/" element={
           <ProtectedRoute>
             <Home applications={applications} profile={profile} setProfile={setProfile} setApplications={setApplications} />

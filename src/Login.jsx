@@ -81,12 +81,6 @@ const Login = () => {
                     </button>
                     <button type="button" className="secondary" onClick={() => navigate("/Signup")}>Sign Up</button>
                 </div>
-
-                <div className="divider">Or</div>
-
-                <button type="button" className="secondary" onClick={() => navigate("/forgot-password")}>Forgot Password?</button>
-
-                {slow && <p className="toast toast-success">⏳ Server is waking up, this may take few seconds...</p>}
             </form>
         </div>
     );

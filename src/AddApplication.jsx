@@ -81,6 +81,13 @@ const AddApplication = ({setApplications}) => {
             <div className="go-home-btn"><button onClick={() => navigate('/')}>Go Home</button></div>
             <h2>Add Application</h2>
 
+            <div className="ai-extraction-marquee" role="note" aria-label="AI extraction guidance">
+                <div className="ai-extraction-marquee-track">
+                    <span>AI Extraction Tip: Some job websites limit automated access. If extraction is unsuccessful, please try again a few times — you can also complete the details manually.</span>
+                    <span aria-hidden="true">AI Extraction Tip: Some job websites limit automated access. If extraction is unsuccessful, please try again a few times — you can also complete the details manually.</span>
+                </div>
+            </div>
+
             <div className="extract-section">
                 <label>Paste Job URL to Auto-fill:</label>
                 <input type="text" value={extractUrl} onChange={(e) => setExtractUrl(e.target.value)} placeholder="https://example.com/job/..." />
